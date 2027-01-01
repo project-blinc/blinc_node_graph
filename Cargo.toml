@@ -54,14 +54,14 @@ blinc_svg    = { git = "https://github.com/project-blinc/Blinc.git", rev = "469e
 # repo (`github.com/project-blinc/blinc_canvas_kit`); the [patch]
 # block below redirects to the colocated checkout under
 # `../blinc_canvas_kit` for source-local development.
-blinc_canvas_kit = { git = "https://github.com/project-blinc/blinc_canvas_kit.git", rev = "61f2ea3d666656fc3c704a31445f6e71b1aa321e" }
+blinc_canvas_kit = { git = "https://github.com/project-blinc/blinc_canvas_kit.git", rev = "b4633717cca24e86b74b26d00ffd4c98f385b827" }
 
 # Immediate-mode widget toolkit used to render `NodeTemplate::with_content`
 # closures inside node bodies. Lives in its own repo
 # (`github.com/project-blinc/blinc_portal_ui`); the [patch] block
 # below redirects to the colocated checkout under
 # `../blinc_portal_ui` for source-local development.
-blinc_portal_ui  = { git = "https://github.com/project-blinc/blinc_portal_ui.git", rev = "41c40a9e3da33148eb789e096debbd8ac9eb56a8" }
+blinc_portal_ui  = { git = "https://github.com/project-blinc/blinc_portal_ui.git", rev = "f71f9cc49415f425fcdb919f9e929dd488ba7115" }
 
 # Cross-target monotonic clock for edge-flow animation timing (same
 # rationale as canvas-kit's sketch layer: std::time::Instant panics on
@@ -96,15 +96,6 @@ rayon = "1"
 # LayoutTree::create_node would reject our `Style` as the wrong
 # taffy version.
 taffy = "0.14"
-
-# Force-pin wgpu-hal to 26.0.5 to match the Blinc workspace's pin —
-# blinc_gpu's `wgpu-hal = "=26.0.5"` would otherwise conflict with
-# canvas_kit's `wgpu = "=26.0.1"` (which transitively wants the latest
-# 26.0.x ≥ 26.0.6). Mirrors what Blinc workspace Cargo.toml does, but
-# at the manifest level since this crate has no workspace. See the
-# `gotcha-wgpu-hal-26-0-6-acquire-regression` memory for why we
-# need 26.0.5 specifically.
-wgpu-hal = "=26.0.5"
 
 # ----- LOCAL DEVELOPMENT ONLY -----
 # When this crate is being developed source-local to Blinc, redirect the
