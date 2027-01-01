@@ -19,7 +19,7 @@ inverse needed to undo it. Memory is bounded by entry count (default
 cap `100`, ~200 KB worst case) rather than graph size.
 
 ```rust
-use blinc_node_editor::{History, CoalesceKey, EditorCommand};
+use blinc_node_graph::{History, CoalesceKey, EditorCommand};
 
 let history: History<DemoPort, (), (), ()> = History::with_default_cap();
 // or History::new(cap); cap of 0 silently discards every push.

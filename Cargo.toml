@@ -1,13 +1,13 @@
 [package]
-name = "blinc_node_editor"
+name = "blinc_node_graph"
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
 description = "Metadata-driven node-graph editor toolkit over blinc_canvas_kit: typed ports, bezier connectors, drag-to-connect, port-type matching, auto-layout, blinc_theme-aware. Generic over the host's port-type and metadata — any DAG editor can drive it."
-repository = "https://github.com/project-blinc/blinc_node_editor"
+repository = "https://github.com/project-blinc/blinc_node_graph"
 readme = "README.md"
-documentation = "https://docs.rs/blinc_node_editor"
-rust-version = "1.75"
+documentation = "https://docs.rs/blinc_node_graph"
+rust-version = "1.89"
 keywords = ["ui", "gui", "node-graph", "editor", "dataflow"]
 categories = ["gui", "visualization"]
 

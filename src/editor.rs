@@ -906,7 +906,7 @@ where
     /// resize, or disable it.
     ///
     /// ```ignore
-    /// use blinc_node_editor::minimap::{Corner, MinimapConfig};
+    /// use blinc_node_graph::minimap::{Corner, MinimapConfig};
     /// let editor = NodeEditor::new("graph").with_minimap(MinimapConfig {
     ///     corner: Corner::BottomLeft,
     ///     ..Default::default()
@@ -2185,7 +2185,7 @@ where
         };
 
         tracing::info!(
-            target: "blinc_node_editor::search",
+            target: "blinc_node_graph::search",
             query = %query,
             hit_count = hits.len(),
             zoom_node_count = zoom_node_ids.len(),
@@ -2947,7 +2947,7 @@ where
     fn fit_rect_to_viewport_capped(&self, rect: Rect, max_zoom: f32) {
         let (sw, sh) = self.kit.screen_bounds();
         tracing::info!(
-            target: "blinc_node_editor::search",
+            target: "blinc_node_graph::search",
             rect_x = rect.x(), rect_y = rect.y(),
             rect_w = rect.width(), rect_h = rect.height(),
             sw, sh, max_zoom,
@@ -2955,7 +2955,7 @@ where
         );
         if sw <= 0.0 || sh <= 0.0 {
             tracing::warn!(
-                target: "blinc_node_editor::search",
+                target: "blinc_node_graph::search",
                 "fit_rect_to_viewport_capped: screen_bounds is zero, skipping"
             );
             return;
@@ -2971,7 +2971,7 @@ where
         let target_pan_x = sw * 0.5 / new_zoom - cx;
         let target_pan_y = sh * 0.5 / new_zoom - cy;
         tracing::info!(
-            target: "blinc_node_editor::search",
+            target: "blinc_node_graph::search",
             new_zoom, cx, cy,
             target_pan_x,
             target_pan_y,
@@ -3585,7 +3585,7 @@ where
                 return;
             }
             tracing::debug!(
-                target: "blinc_node_editor::click",
+                target: "blinc_node_graph::click",
                 region = region_id,
                 "on_element_click"
             );
@@ -6145,7 +6145,7 @@ fn detect_membership_changes<K, N, C, G>(
     use crate::interaction::{classify_drag_membership_change, GroupMembershipChange};
 
     tracing::debug!(
-        target: "blinc_node_editor::membership",
+        target: "blinc_node_graph::membership",
         node = dragged.as_str(),
         shift = shift_held,
         "drag-end membership check entered"
@@ -6157,7 +6157,7 @@ fn detect_membership_changes<K, N, C, G>(
     let after_inside_any = after.is_some();
 
     tracing::debug!(
-        target: "blinc_node_editor::membership",
+        target: "blinc_node_graph::membership",
         node = dragged.as_str(),
         shift = shift_held,
         before = ?before.as_ref().map(|g| g.as_str()),

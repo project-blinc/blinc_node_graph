@@ -26,7 +26,7 @@ through `patch_node_config` (so each edit runs the rule cascade and
 emits `NodeConfigChanged`).
 
 ```rust
-use blinc_node_editor::prelude::*;
+use blinc_node_graph::prelude::*;
 
 let schema = ConfigSchema::new()
     .with_property(NumberProperty::new("threshold", "Threshold").default(0.5).range(0.0, 1.0).step(0.01))

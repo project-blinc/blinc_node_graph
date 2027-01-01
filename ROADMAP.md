@@ -1,4 +1,4 @@
-# `blinc_node_editor` Roadmap
+# `blinc_node_graph` Roadmap
 
 Gap analysis against [Zeal](https://github.com/offbit-ai/zeal) plus interaction polish + runtime observability items that any production node editor needs.
 
@@ -8,7 +8,7 @@ Items grouped by priority. Tier 1 changes the data model; tier 2 adds inspector 
 
 ## Known upstream blockers
 
-These aren't `blinc_node_editor` issues, but they constrain what hosts can do on top of the editor. Tracked here so we don't keep hitting them.
+These aren't `blinc_node_graph` issues, but they constrain what hosts can do on top of the editor. Tracked here so we don't keep hitting them.
 
 ### U1. Canvas content paints over absolutely-positioned overlay widgets
 
@@ -117,7 +117,7 @@ Right-click any node / edge / group / blank canvas → contextual menu with the 
 **Known issue:** first right-click opens the menu but its surface is invisible — only after mouse-motion (any cursor delta) does the bg + border + items paint. Same family as the cn::popover-with-cn::input bug (which was resolved by the `hash_composite_scratch must hash layer_commands` fix). Two open paths could each produce it: the [class-animation timing race](../../.claude/projects/-Users-amaterasu-Vibranium-Blinc/memory/gotcha_first_interaction_skips_class_animation.md) on first open, or a composite-cache lock at the opacity-0 sample on context-menu's specific render layer. Tracked in [gotcha_context_menu_invisible_until_mouse_motion](../../.claude/projects/-Users-amaterasu-Vibranium-Blinc/memory/gotcha_context_menu_invisible_until_mouse_motion.md).
 
 **Shipped:**
-- New event `EditorEvent::ContextMenuRequested { target: ContextMenuTarget, anchor_screen: Point }`. `ContextMenuTarget = Node(NodeId) | Edge(ConnectionId) | Group(GroupId) | Canvas`. The editor hit-tests on right-click (via `Div::on_right_click`, which filters POINTER_DOWN on `mouse_button == 2`), classifies the region, replaces the selection with the right-clicked target when it isn't already selected (standard editor convention), and emits the event. Hosts decide everything else — entries, callbacks, presentation — keeping `blinc_node_editor` cn-free.
+- New event `EditorEvent::ContextMenuRequested { target: ContextMenuTarget, anchor_screen: Point }`. `ContextMenuTarget = Node(NodeId) | Edge(ConnectionId) | Group(GroupId) | Canvas`. The editor hit-tests on right-click (via `Div::on_right_click`, which filters POINTER_DOWN on `mouse_button == 2`), classifies the region, replaces the selection with the right-clicked target when it isn't already selected (standard editor convention), and emits the event. Hosts decide everything else — entries, callbacks, presentation — keeping `blinc_node_graph` cn-free.
 - `NodeEditor::push_event(...)` made public so host context-menu callbacks can re-enter the editor's event loop alongside the keyboard path.
 - Group sub-regions (`group_title:` / `group_desc:` / `group_edit:` / `group_delete:` / `group_collapse:`) all resolve to the parent `Group(id)` target — user expects group-level actions when right-clicking group chrome.
 - Demo wires `blinc_cn::context_menu()` per target:

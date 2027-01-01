@@ -22,7 +22,7 @@
 //! ## Example
 //!
 //! ```ignore
-//! use blinc_node_editor::config::*;
+//! use blinc_node_graph::config::*;
 //!
 //! let schema = ConfigSchema::new()
 //!     .with_property(
@@ -1206,7 +1206,7 @@ pub fn cascade_rules(
     }
     if depth == MAX_RULE_CASCADE_DEPTH && !frontier.is_empty() {
         tracing::warn!(
-            target: "blinc_node_editor::config",
+            target: "blinc_node_graph::config",
             depth = MAX_RULE_CASCADE_DEPTH,
             "cascade_rules: hit MAX_RULE_CASCADE_DEPTH — likely a rule cycle"
         );

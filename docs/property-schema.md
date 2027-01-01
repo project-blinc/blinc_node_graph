@@ -14,7 +14,7 @@ the inspector renders as form widgets, plus an optional list of
 ### Declaring a schema
 
 ```rust
-use blinc_node_editor::prelude::*;
+use blinc_node_graph::prelude::*;
 
 NodeTemplate::new("filter", "Filter")
     .with_input(PortDesc::new("in", "input", Direction::Input, MyKind::Number))
@@ -59,7 +59,7 @@ Every builder shares `.description(...)` + `.required(bool)`.
 ### Seeding + validating
 
 ```rust
-use blinc_node_editor::prelude::{default_config, validate};
+use blinc_node_graph::prelude::{default_config, validate};
 
 // Initial config for a freshly-inserted node — every property
 // with a declared default lands at its key; rules run once over
@@ -67,7 +67,7 @@ use blinc_node_editor::prelude::{default_config, validate};
 let initial = default_config(&template.config_schema);
 
 // Inspector form generation: walk schema + current values together.
-for field in blinc_node_editor::prelude::fields(&template.config_schema, &node.config) {
+for field in blinc_node_graph::prelude::fields(&template.config_schema, &node.config) {
     // field.definition: &PropertyDefinition
     // field.current_value: Option<&Value>
     // field.issues: Vec<ValidationIssue>  (filtered to this field)
@@ -88,7 +88,7 @@ current config, and a list of `PropertyEffect`s (`Set` / `Clear`)
 to apply when the predicate matches.
 
 ```rust
-use blinc_node_editor::prelude::{Predicate, PropertyRule, JsonValue};
+use blinc_node_graph::prelude::{Predicate, PropertyRule, JsonValue};
 
 // Switching `on_block` to "error" implies strict semantics —
 // auto-flip the `strict` toggle.

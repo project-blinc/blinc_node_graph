@@ -8,7 +8,7 @@ How the crate sits in a Blinc app, the types it is built from, and its modules.
 
 ```
 host crate                  ← graph-runtime binding: model, port types, templates
-blinc_node_editor           ← typed ports, connectors, palette types, layout
+blinc_node_graph           ← typed ports, connectors, palette types, layout
 blinc_portal_ui             ← imgui-style widgets inside node body slots
 blinc_canvas_kit            ← viewport, hit-testing, selection, drag, snap
 blinc_core / blinc_layout   ← DrawContext, signals, Div/Canvas/Stateful

@@ -1,4 +1,4 @@
-//! `blinc_node_editor` — metadata-driven node-graph editor over [`blinc_canvas_kit`].
+//! `blinc_node_graph` — metadata-driven node-graph editor over [`blinc_canvas_kit`].
 //!
 //! ## What this is
 //!
