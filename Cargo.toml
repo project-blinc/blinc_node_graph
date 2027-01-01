@@ -48,7 +48,7 @@ blinc_svg    = "0.7"
 
 # The canvas substrate this crate is layered on. Lives in its own
 # repo (`github.com/project-blinc/blinc_canvas_kit`).
-blinc_canvas_kit = "0.5"
+blinc_canvas_kit = "0.6"
 
 # Immediate-mode widget toolkit used to render `NodeTemplate::with_content`
 # closures inside node bodies. Lives in its own repo
